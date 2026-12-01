@@ -1,5 +1,6 @@
 import qrcode from 'qrcode-generator';
-import { Database, QrCode, RotateCcw, ShieldCheck, Users } from 'lucide-react';
+import { Database, Globe, QrCode, RotateCcw, ShieldCheck, Users } from 'lucide-react';
+import { asset } from '../lib/asset';
 import { useMemo, useState } from 'react';
 import { backendConfigured } from '../config';
 import { EVENT } from '../data/schedule';
@@ -55,6 +56,18 @@ export function More() {
     <Page>
       <div className="rise space-y-5">
         <h1 className="font-display text-[27px] font-bold tracking-[0.05em]">More</h1>
+
+        <a
+          href={asset('')}
+          className="flex min-h-[72px] items-center gap-3 rounded-2xl bg-navy p-4 text-ivory transition-transform active:scale-[0.98]"
+        >
+          <img src={asset('brand/crest.png')} alt="" width={48} height={48} className="h-12 w-12 shrink-0" />
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-[17px] font-bold tracking-[0.06em] text-gold-bright">Club website</span>
+            <span className="block text-[14.5px] text-ivory/80">munsterbalkanclub.com</span>
+          </span>
+          <Globe size={22} className="shrink-0 text-gold-bright" />
+        </a>
 
         <QrBlock />
 

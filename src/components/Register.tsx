@@ -141,6 +141,11 @@ export function Register() {
             ISSUE MY PASSPORT
           </button>
           <p className="text-center text-[13px] text-ink-soft">{EVENT.dateLong} · Chicago</p>
+          <p className="text-center text-[14px]">
+            <a href={asset('')} className="font-semibold text-navy underline">
+              munsterbalkanclub.com
+            </a>
+          </p>
         </div>
       </form>
     </main>

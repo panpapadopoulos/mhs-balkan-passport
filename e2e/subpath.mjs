@@ -48,7 +48,10 @@ await page.getByText('Room N161').first().waitFor();
 assert.equal(await page.locator('a[href^="mailto:"]').count(), 2, 'only the two sponsor emails');
 assert.equal(await page.getByText(/9\d{6}@/).count(), 0, 'no student emails');
 await page.screenshot({ path: `${out}/h1-home-mobile.png`, fullPage: true });
-await page.getByRole('link', { name: 'Open the Balkan Passport' }).first().click();
+assert.equal(await page.locator('a[href="./passport/"]').count(), 1, 'passport linked only from the trip card');
+assert.ok((await page.locator('a[href="https://munster.instructure.com/courses/9152"]').count()) >= 2, 'Canvas course linked');
+await page.getByText('8:45').first().waitFor();
+await page.getByRole('link', { name: 'Open the passport' }).click();
 await page.waitForURL(/\/passport\/$/);
 // Old-style hash links on the homepage are forwarded to the passport.
 await page.goto(HOME + '#/itinerary');
@@ -137,6 +140,8 @@ await page.goto(HOME);
 await page.waitForTimeout(300);
 await page.screenshot({ path: `${out}/h2-home-desktop.png`, fullPage: true });
 await page.goto(APP + '#/more');
+// The passport links back to the club website (site root).
+assert.equal(await page.getByRole('link', { name: /Club website/ }).getAttribute('href'), HOME);
 await page.screenshot({ path: `${out}/s6-desktop-more.png`, fullPage: true });
 
 assert.deepEqual(errors, [], 'no page errors');

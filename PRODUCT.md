@@ -27,7 +27,7 @@ A digital passport for one specific day: each mission category is a passport pag
 ## Operating Context
 
 - Accessed by QR code; first load on mobile data, possibly weak signal between buildings.
-- Schedule: 10:00–10:30 Greek Consulate · 10:30–10:40 walk · 10:40–11:00 Serbian Consulate · 11:00–11:20 outdoor scavenger hunt · 11:20–11:30 regroup and final scoring · 11:30 depart for Greektown.
+- Schedule: 8:45 meet at Door J, Munster High School · 9:00 buses leave · 10:00–10:30 Greek Consulate · 10:30–10:40 walk · 10:40–11:00 Serbian Consulate · 11:00–11:20 outdoor scavenger hunt · 11:20–11:30 regroup and final scoring · 11:30 depart for Greektown.
 - Scavenger hunt stays in the immediate vicinity of the consulates; students remain with their group and chaperone.
 - Sponsors review in a private Google Sheet (their Google login is the access control); a custom Sheet menu supports export and recalculation.
 

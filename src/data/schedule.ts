@@ -8,7 +8,7 @@ export interface ScheduleItem {
   end?: string;
   title: string;
   detail: string;
-  kind: 'visit' | 'walk' | 'hunt' | 'regroup' | 'bus' | 'lunch' | 'depart';
+  kind: 'meet' | 'visit' | 'walk' | 'hunt' | 'regroup' | 'bus' | 'lunch' | 'depart';
   place?: Place;
 }
 
@@ -27,6 +27,8 @@ export function mapsUrl(place: Place): string {
 
 /** Official excursion schedule, Wednesday, December 9, 2026 (Chicago time). */
 export const SCHEDULE: ScheduleItem[] = [
+  { start: '8:45 AM', title: 'Meet at Door J', detail: 'Munster High School. Be on time!', kind: 'meet' },
+  { start: '9:00 AM', title: 'Buses leave for Chicago', detail: 'From Munster High School', kind: 'bus' },
   { start: '10:00', end: '10:30 AM', title: 'Greek Consulate', detail: 'Visit and Challenges 1–2', kind: 'visit', place: PLACES.greekConsulate },
   { start: '10:30', end: '10:40 AM', title: 'Walk to the Serbian Consulate', detail: 'Stay with your chaperone', kind: 'walk' },
   { start: '10:40', end: '11:00 AM', title: 'Serbian Consulate', detail: 'Visit and Challenges 3–4', kind: 'visit', place: PLACES.serbianConsulate },

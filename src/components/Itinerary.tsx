@@ -1,4 +1,4 @@
-import { Bus, Footprints, Landmark, MapPin, School, ShieldCheck, ShoppingBag, Snowflake, Utensils } from 'lucide-react';
+import { Bus, DoorOpen, Footprints, Landmark, MapPin, School, ShieldCheck, ShoppingBag, Snowflake, Utensils } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { MENU } from '../data/menu';
 import { EVENT, SCHEDULE, mapsUrl, type ScheduleItem } from '../data/schedule';
@@ -6,6 +6,7 @@ import { chicagoNow, scheduleMinutes } from '../lib/time';
 import { Page } from './Shell';
 
 const ICON: Record<ScheduleItem['kind'], typeof Landmark> = {
+  meet: DoorOpen,
   visit: Landmark,
   walk: Footprints,
   hunt: Snowflake,
@@ -123,6 +124,7 @@ export function Itinerary() {
             <ShieldCheck size={20} className="text-green" /> Before you go
           </h2>
           <ul className="mt-3 space-y-2.5 text-[15.5px] leading-snug">
+            <li>Be at Door J at Munster High School by 8:45. The buses leave at 9:00.</li>
             <li>Stay with your assigned group and chaperone the whole time.</li>
             <li>The scavenger hunt stays right around the consulates. No wandering off.</li>
             <li>At 11:30, everyone meets at Aritzia on Michigan Avenue near Ohio St, level with the Serbian Consulate.</li>
