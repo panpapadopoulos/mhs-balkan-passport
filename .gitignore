@@ -1,0 +1,9 @@
+node_modules
+dist
+.impeccable/review
+e2e/screenshots
+*.local
+.env
+.env.*
+!.env.example
+*.tsbuildinfo

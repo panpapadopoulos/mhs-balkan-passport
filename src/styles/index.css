@@ -1,0 +1,323 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy: #10233f;
+  --color-navy-deep: #081629;
+  --color-navy-soft: #1b3358;
+  --color-gold: #c6a667;
+  --color-gold-bright: #e2c88f;
+  --color-gold-ink: #7a5e24; /* gold that passes AA as text on ivory */
+  --color-ivory: #f7f2e8;
+  --color-ivory-deep: #efe6d4;
+  --color-paper-line: #e2d6bd;
+  --color-ink: #10233f;
+  --color-ink-soft: #4a5872;
+  --color-red: #a82d35;
+  --color-green: #245b47;
+  --color-greek: #1f4e8c;
+  --color-bronze: #9a5b2e;
+  --color-silver: #6f7a88;
+
+  --font-display: 'Cinzel', 'Times New Roman', serif;
+  --font-sans: 'Commissioner Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'B612 Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+  }
+  html,
+  body {
+    background: var(--color-navy-deep);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.5;
+    font-feature-settings: 'tnum' 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-gold) 55%, transparent);
+    color: var(--color-navy-deep);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .on-paper :focus-visible {
+    outline-color: var(--color-navy);
+  }
+  input,
+  textarea {
+    caret-color: var(--color-red);
+  }
+  button {
+    cursor: pointer;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+  .nums {
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+}
+
+@layer components {
+  /* Passport page paper: ivory with a faint guilloché weave. */
+  .paper {
+    background-color: var(--color-ivory);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%23c6a667' stroke-opacity='.16' stroke-width='.6'%3E%3Cpath d='M0 30 C 20 6, 40 6, 60 30 S 100 54, 120 30'/%3E%3Cpath d='M0 30 C 20 54, 40 54, 60 30 S 100 6, 120 30'/%3E%3Cpath d='M0 15 C 20 -3, 40 -3, 60 15 S 100 33, 120 15'/%3E%3Cpath d='M0 45 C 20 63, 40 63, 60 45 S 100 27, 120 45'/%3E%3C/g%3E%3C/svg%3E"),
+      radial-gradient(120% 80% at 50% 0%, #fbf8f1 0%, var(--color-ivory) 60%, var(--color-ivory-deep) 100%);
+    background-size: 120px 60px, 100% 100%;
+  }
+
+  /* Leather-grain cover. */
+  .leather {
+    background-color: var(--color-navy);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E"),
+      radial-gradient(130% 90% at 30% 15%, #1d3a63 0%, var(--color-navy) 45%, var(--color-navy-deep) 100%);
+  }
+
+  /* Gold foil: used as a fill on cover lettering and the crest ring. */
+  .foil {
+    background: linear-gradient(
+      115deg,
+      #a8884a 0%,
+      #e9d39e 22%,
+      #c6a667 40%,
+      #f3e2b5 52%,
+      #b8975a 70%,
+      #e2c88f 88%,
+      #a8884a 100%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .foil-mask {
+    background: linear-gradient(115deg, #a8884a 0%, #e9d39e 25%, #c6a667 45%, #f3e2b5 55%, #b8975a 72%, #e2c88f 90%);
+    -webkit-mask: var(--mask) center / contain no-repeat;
+    mask: var(--mask) center / contain no-repeat;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 10px;
+    border: 1.5px solid var(--color-paper-line);
+    background: #fffdf8;
+    padding: 12px 14px;
+    font-size: 17px;
+    color: var(--color-ink);
+    transition:
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+  .field::placeholder {
+    color: #6c7689;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-navy);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-gold) 45%, transparent);
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--color-red);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 22px;
+    border-radius: 999px;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    transition:
+      transform 140ms var(--ease-out),
+      background-color 160ms ease,
+      box-shadow 160ms ease,
+      opacity 160ms ease;
+    user-select: none;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-gold {
+    background: linear-gradient(180deg, #e2c88f, #c6a667 55%, #b39253);
+    color: var(--color-navy-deep);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.5),
+      0 6px 18px -6px rgb(0 0 0 / 0.55);
+  }
+  .btn-navy {
+    background: var(--color-navy);
+    color: var(--color-ivory);
+    box-shadow: 0 6px 16px -8px rgb(8 22 41 / 0.7);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-navy);
+    border: 1.5px solid var(--color-paper-line);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-navy:hover {
+      background: var(--color-navy-soft);
+    }
+    .btn-ghost:hover {
+      border-color: var(--color-gold);
+    }
+  }
+
+  .rule-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  }
+
+  .stitch {
+    outline: 1px dashed color-mix(in oklab, var(--color-gold) 55%, transparent);
+    outline-offset: -8px;
+  }
+}
+
+/* ---------- Motion ---------- */
+
+.cover-hinge {
+  transform-origin: left center;
+  transition:
+    transform 950ms var(--ease-in-out),
+    opacity 300ms ease 700ms;
+  backface-visibility: hidden;
+}
+.cover-hinge[data-open='true'] {
+  transform: perspective(1800px) rotateY(-112deg);
+  opacity: 0;
+}
+.cover-shade {
+  transition: opacity 950ms var(--ease-in-out);
+}
+
+@keyframes stamp-press {
+  0% {
+    opacity: 0;
+    transform: scale(1.55) rotate(var(--rot, -8deg));
+    filter: blur(2px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.96) rotate(var(--rot, -8deg));
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(var(--rot, -8deg));
+  }
+}
+@keyframes page-thud {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(2px);
+  }
+}
+.stamp-enter {
+  animation: stamp-press 420ms var(--ease-out) both;
+}
+.thud {
+  animation: page-thud 220ms ease-out 230ms;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.rise {
+  animation: rise 420ms var(--ease-out) both;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}
+.toast {
+  animation: toast-in 260ms var(--ease-out) both;
+}
+
+.bar-fill {
+  transition: transform 700ms var(--ease-out);
+  transform-origin: left;
+}
+
+@keyframes check-draw {
+  from {
+    stroke-dashoffset: 24;
+  }
+}
+.check-draw path {
+  stroke-dasharray: 24;
+  animation: check-draw 360ms var(--ease-out) both 80ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-hinge {
+    transition: opacity 240ms ease;
+  }
+  .cover-hinge[data-open='true'] {
+    transform: none;
+  }
+  .stamp-enter {
+    animation: fade 240ms ease both;
+  }
+  .thud,
+  .rise,
+  .toast {
+    animation: fade 200ms ease both;
+  }
+  .bar-fill {
+    transition: none;
+  }
+  .check-draw path {
+    animation: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
