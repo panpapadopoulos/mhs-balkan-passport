@@ -80,7 +80,7 @@ export const CATEGORIES: Category[] = [
     name: 'Christmas Scavenger Hunt',
     short: 'Christmas',
     place: 'Outdoors, right near the consulates',
-    window: '11:00–11:20 AM',
+    window: '11:00–11:30 AM',
     opensAt: 11 * 60,
     intro: 'Stay with your group and your chaperone. Everything you need is within sight of the consulates.',
     stampLabel: 'Christmas Hunt',

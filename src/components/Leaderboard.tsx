@@ -79,7 +79,7 @@ export function Leaderboard() {
 
         {backend && data && !data.visible && (
           <Notice icon={EyeOff} title="Results are under wraps">
-            <p>The sponsors are keeping the standings hidden until the final scoring at 11:20. Check back at regroup.</p>
+            <p>The sponsors are keeping the standings hidden until the final scoring at 11:30. Check back at regroup.</p>
           </Notice>
         )}
 

@@ -125,7 +125,7 @@ export function Itinerary() {
           <ul className="mt-3 space-y-2.5 text-[15.5px] leading-snug">
             <li>Stay with your assigned group and chaperone the whole time.</li>
             <li>The scavenger hunt stays right around the consulates. No wandering off.</li>
-            <li>After the hunt, everyone meets at Aritzia on Michigan Avenue by 11:20.</li>
+            <li>At 11:30, everyone meets at Aritzia on Michigan Avenue near Ohio St, level with the Serbian Consulate.</li>
             <li>Photograph your group and decorations only: no consulate buildings, security areas, or strangers.</li>
             <li>Inside the consulates, phones away unless staff say otherwise. Write your answers after.</li>
             <li>Watch for traffic and ice. Answers can wait; crossings cannot.</li>
