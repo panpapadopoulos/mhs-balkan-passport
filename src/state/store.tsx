@@ -77,7 +77,24 @@ export function PassportProvider({ children }: { children: ReactNode }) {
     const s = stateRef.current;
     if (!s.team) return;
     const next = Object.entries(s.sync).find(([, e]) => e.status === 'queued');
-    if (!next) return;
+    if (!next) {
+      // Nothing to send yet: register the passport with its group right away,
+      // so sponsors see who has joined before the first answer arrives.
+      if (s.team.serverId) return;
+      busy.current = true;
+      try {
+        const reg = await registerTeam({ teamName: s.team.name, code: s.team.code, student: s.team.student, deviceId: s.deviceId });
+        dispatch({ type: 'setServerTeam', serverId: reg.teamId, name: reg.teamName });
+        setProblem(null);
+      } catch (err) {
+        const e = err instanceof ApiError ? err : new ApiError('server', 'Could not reach the scoring sheet.');
+        if (!e.retryable) setProblem(e.message);
+        else setTimeout(() => setTick((t) => t + 1), 15_000);
+      } finally {
+        busy.current = false;
+      }
+      return;
+    }
     const n = Number(next[0]);
     busy.current = true;
     try {
@@ -134,7 +151,7 @@ export function PassportProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (online) void pump();
-  }, [state.sync, online, tick, pump]);
+  }, [state.sync, state.team, online, tick, pump]);
 
   const refreshReview = useCallback(async () => {
     const s = stateRef.current;

@@ -26,6 +26,10 @@ await page.getByLabel('Your first name').fill('Marko');
 await page.getByLabel('Group name').fill('Kolo Crew');
 await page.getByRole('button', { name: 'ISSUE MY PASSPORT' }).click();
 
+step('registering a passport adds the student to the group right away');
+for (let i = 0; i < 40 && !(await admin('')).teams.length; i++) await page.waitForTimeout(250);
+assert.equal((await admin('')).teams[0]?.[0], 'kolo-crew');
+
 step('submit challenge 3 online');
 await page.goto(APP + '#/page/serbian');
 await page.locator('#ch-3-a').fill('They renew passports for Serbian citizens in the US.');
