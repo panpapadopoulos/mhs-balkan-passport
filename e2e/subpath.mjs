@@ -27,7 +27,8 @@ const server = http
   })
   .listen(4599);
 
-const APP = `http://localhost:4599${SUB}`;
+const HOME = `http://localhost:4599${SUB}`;
+const APP = `${HOME}passport/`;
 const out = 'e2e/screenshots';
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'msedge' });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, acceptDownloads: true });
@@ -39,6 +40,19 @@ const missing = [];
 page.on('pageerror', (e) => errors.push(String(e)));
 page.on('response', (r) => r.status() >= 400 && missing.push(r.url()));
 
+await page.goto(APP);
+// Club homepage at the root, linking to the passport.
+await page.goto(HOME);
+await page.getByRole('heading', { name: /One Region/ }).waitFor();
+await page.getByText('Room N161').first().waitFor();
+assert.equal(await page.locator('a[href^="mailto:"]').count(), 2, 'only the two sponsor emails');
+assert.equal(await page.getByText(/9\d{6}@/).count(), 0, 'no student emails');
+await page.screenshot({ path: `${out}/h1-home-mobile.png`, fullPage: true });
+await page.getByRole('link', { name: 'Open the Balkan Passport' }).first().click();
+await page.waitForURL(/\/passport\/$/);
+// Old-style hash links on the homepage are forwarded to the passport.
+await page.goto(HOME + '#/itinerary');
+await page.waitForURL(/\/passport\/#\/itinerary$/);
 await page.goto(APP);
 // keyboard only
 await page.getByRole('button', { name: 'OPEN YOUR PASSPORT' }).focus();
@@ -94,6 +108,11 @@ await page.screenshot({ path: `${out}/s1-culture-stamped.png` });
 await page.goto(APP + '#/');
 await page.reload(); // refresh persistence
 await page.getByText('100% complete').waitFor();
+// Finishing everything opens the one-time celebration; close it like a student would.
+const celebration = page.getByRole('dialog', { name: 'Passport complete!' });
+await celebration.waitFor({ timeout: 5000 });
+await celebration.getByRole('button', { name: 'Close and go back to my passport' }).click();
+await celebration.waitFor({ state: 'detached' });
 await page.screenshot({ path: `${out}/s2-dashboard-complete.png`, fullPage: true });
 await page.getByRole('link', { name: /Explorer certificate/ }).click();
 await page.getByText('OFFICIAL BALKAN EXPLORER').waitFor();
@@ -114,6 +133,9 @@ await page.screenshot({ path: `${out}/s8-mobile-itinerary.png`, fullPage: true }
 await page.goto(APP + '#/page/greek');
 await page.screenshot({ path: `${out}/s9-mobile-greek.png`, fullPage: true });
 await page.setViewportSize({ width: 1440, height: 900 });
+await page.goto(HOME);
+await page.waitForTimeout(300);
+await page.screenshot({ path: `${out}/h2-home-desktop.png`, fullPage: true });
 await page.goto(APP + '#/more');
 await page.screenshot({ path: `${out}/s6-desktop-more.png`, fullPage: true });
 

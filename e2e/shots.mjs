@@ -1,5 +1,5 @@
 import { chromium } from 'playwright-core';
-const base = process.env.URL ?? 'http://localhost:5173/';
+const base = process.env.URL ?? 'http://localhost:5173/passport/';
 const out = 'e2e/screenshots';
 const browser = await chromium.launch({ channel: 'msedge' });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true });

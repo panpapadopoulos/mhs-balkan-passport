@@ -6,7 +6,7 @@
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
 
-const APP = process.env.URL ?? 'http://localhost:5174/';
+const APP = process.env.URL ?? 'http://localhost:5174/passport/';
 const MOCK = 'http://localhost:8787';
 const admin = (q) => fetch(`${MOCK}/__admin?${q}`).then((r) => r.json());
 const out = 'e2e/screenshots';

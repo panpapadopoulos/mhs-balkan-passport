@@ -4,7 +4,7 @@
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
 
-const APP = process.env.URL ?? 'http://localhost:5173/';
+const APP = process.env.URL ?? 'http://localhost:5173/passport/';
 const out = 'e2e/screenshots';
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'msedge' });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, acceptDownloads: true });

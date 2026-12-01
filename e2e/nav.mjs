@@ -4,7 +4,7 @@
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
 
-const APP = process.env.URL ?? 'http://localhost:5173/';
+const APP = process.env.URL ?? 'http://localhost:5173/passport/';
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'msedge' });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
 // Keep this test local-only so it never writes to the real Sheet.

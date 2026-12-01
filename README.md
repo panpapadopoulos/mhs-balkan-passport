@@ -1,3 +1,20 @@
+# Munster Balkan Culture Club website + Balkan Passport
+
+Live at **https://munsterbalkanclub.com** (club homepage) and **https://munsterbalkanclub.com/passport/** (the Balkan Passport app). Both are built from this repository and deployed together to GitHub Pages.
+
+| Page | Source | Edit |
+|---|---|---|
+| Club homepage | `index.html`, `src/site/` | Text is plain HTML in `index.html`; photos in `public/site/` |
+| Balkan Passport | `passport/index.html`, `src/` | See below |
+
+The homepage lists sponsor emails only. Student officers appear by name and role, never with email addresses.
+
+## Custom domain
+
+`public/CNAME` holds `munsterbalkanclub.com`. One-time setup: in the repo go to **Settings → Pages → Custom domain**, enter `munsterbalkanclub.com`, then tick **Enforce HTTPS** once it is offered. At the domain registrar, add four **A** records for `@` pointing to 185.199.108.153, 185.199.109.153, 185.199.110.153 and 185.199.111.153, plus a **CNAME** record for `www` pointing to `panpapadopoulos.github.io`.
+
+---
+
 # Balkan Passport Challenge — Chicago Christmas Edition 2026
 
 A mobile-first digital passport for the **Munster High School Balkan Culture Club** excursion to Chicago on **Wednesday, December 9, 2026**. Every student opens their own passport, joins a group by typing the group name they agreed on, completes nine challenges across four passport pages, earns stamps, and finishes with an *Official Balkan Explorer* certificate.

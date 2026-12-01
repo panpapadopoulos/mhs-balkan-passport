@@ -1,0 +1,179 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-club: #c8102e;
+  --color-club-deep: #9e0c22;
+  --color-ink: #141414;
+  --color-ink-soft: #4b4b4b;
+  --color-paper: #fbfaf8;
+  --color-mist: #f0eeea;
+  --color-line: #e2dfd9;
+  --color-navy: #10233f;
+  --color-navy-deep: #081629;
+  --color-gold: #c6a667;
+  --color-gold-bright: #e2c88f;
+
+  --font-sans: 'Montserrat Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Montserrat Variable', system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-club);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-club);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a {
+    text-underline-offset: 3px;
+  }
+}
+
+@layer components {
+  /* Heavy italic display, like the club's social graphics. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  /* Paper texture behind the hero, echoing the club's printed graphics. */
+  .texture {
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(80% 60% at 85% 20%, rgb(200 16 46 / 0.07), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.07'/%3E%3C/svg%3E");
+  }
+
+  /* A ribbon of colours drawn from the region's flags (abstract stripes, no symbols). */
+  .ribbon {
+    height: 10px;
+    background: linear-gradient(
+      90deg,
+      #c8102e 0 14%,
+      #ffffff 14% 18%,
+      #0d5eaf 18% 32%,
+      #fcd116 32% 40%,
+      #00966e 40% 52%,
+      #141414 52% 58%,
+      #c6363c 58% 70%,
+      #ffffff 70% 73%,
+      #0c4076 73% 86%,
+      #d01c1f 86% 100%
+    );
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font-weight: 750;
+    transition:
+      transform 140ms var(--ease-out),
+      background-color 160ms ease,
+      color 160ms ease,
+      box-shadow 160ms ease;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-red {
+    background: var(--color-club);
+    color: #fff;
+    box-shadow: 0 10px 24px -12px rgb(200 16 46 / 0.7);
+  }
+  .btn-outline {
+    border: 2px solid var(--color-ink);
+    color: var(--color-ink);
+  }
+  .btn-gold {
+    background: linear-gradient(180deg, #e2c88f, #c6a667 55%, #b39253);
+    color: var(--color-navy-deep);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-red:hover {
+      background: var(--color-club-deep);
+    }
+    .btn-outline:hover {
+      background: var(--color-ink);
+      color: #fff;
+    }
+  }
+}
+
+/* Slowly turning ring of lettering around the crest. */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.ring-spin {
+  animation: spin-slow 60s linear infinite;
+  transform-origin: center;
+}
+
+/* Content is visible by default; it only animates in when JS marks it. */
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms var(--ease-out),
+    transform 700ms var(--ease-out);
+}
+.reveal-ready .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring-spin {
+    animation: none;
+  }
+  .reveal-ready .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

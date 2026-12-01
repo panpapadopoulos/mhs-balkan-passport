@@ -3,7 +3,7 @@
 // Run with the dev server up: node e2e/live-check.mjs
 import { chromium } from 'playwright-core';
 
-const APP = process.env.URL ?? 'http://localhost:5173/';
+const APP = process.env.URL ?? 'http://localhost:5173/passport/';
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'msedge' });
 const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
 const errors = [];
