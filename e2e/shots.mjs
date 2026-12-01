@@ -3,6 +3,8 @@ const base = process.env.URL ?? 'http://localhost:5173/';
 const out = 'e2e/screenshots';
 const browser = await chromium.launch({ channel: 'msedge' });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true });
+// Never write test data to the real Google Sheet, even if .env.local is set.
+await ctx.route('**/script.google.com/**', (r) => r.abort());
 const page = await ctx.newPage();
 const errors = [];
 page.on('pageerror', (e) => errors.push(String(e)));

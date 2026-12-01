@@ -53,6 +53,9 @@ export function PassportProvider({ children }: { children: ReactNode }) {
   const stateRef = useRef(state);
   stateRef.current = state;
   const busy = useRef(false);
+  // Backoff for the sign-up registration call (answers keep theirs in sync.retryAt).
+  const regRetryAt = useRef(0);
+  const regAttempts = useRef(0);
 
   useEffect(() => {
     setSaved(saveState(state));
@@ -60,6 +63,9 @@ export function PassportProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const up = () => {
+      // Signal is back: try sign-up registration again straight away.
+      regRetryAt.current = 0;
+      regAttempts.current = 0;
       setOnline(true);
       setTick((t) => t + 1);
     };
@@ -76,20 +82,30 @@ export function PassportProvider({ children }: { children: ReactNode }) {
     if (!backend || busy.current) return;
     const s = stateRef.current;
     if (!s.team) return;
-    const next = Object.entries(s.sync).find(([, e]) => e.status === 'queued');
+    const now = Date.now();
+    const queued = Object.entries(s.sync).filter(([, e]) => e.status === 'queued');
+    // Respect backoff: an entry that just failed waits until its retryAt.
+    const next = queued.find(([, e]) => !e.retryAt || e.retryAt <= now);
     if (!next) {
       // Nothing to send yet: register the passport with its group right away,
       // so sponsors see who has joined before the first answer arrives.
-      if (s.team.serverId) return;
+      if (queued.length > 0 || s.team.serverId || now < regRetryAt.current) return;
       busy.current = true;
       try {
         const reg = await registerTeam({ teamName: s.team.name, code: s.team.code, student: s.team.student, deviceId: s.deviceId });
+        regAttempts.current = 0;
         dispatch({ type: 'setServerTeam', serverId: reg.teamId, name: reg.teamName });
         setProblem(null);
       } catch (err) {
         const e = err instanceof ApiError ? err : new ApiError('server', 'Could not reach the scoring sheet.');
-        if (!e.retryable) setProblem(e.message);
-        else setTimeout(() => setTick((t) => t + 1), 15_000);
+        if (!e.retryable) {
+          regRetryAt.current = Number.POSITIVE_INFINITY; // e.g. wrong group code: wait for the student
+          setProblem(e.message);
+        } else {
+          const delay = RETRY_DELAYS[Math.min(regAttempts.current++, RETRY_DELAYS.length - 1)];
+          regRetryAt.current = Date.now() + delay;
+          setTimeout(() => setTick((t) => t + 1), delay + 50);
+        }
       } finally {
         busy.current = false;
       }
@@ -129,16 +145,20 @@ export function PassportProvider({ children }: { children: ReactNode }) {
         hash,
         photo,
       });
-      dispatch({ type: 'sync', n, entry: { status: 'submitted', submittedHash: hash, submittedAt: res.receivedAt, error: undefined, attempts: 0 } });
+      dispatch({
+        type: 'sync',
+        n,
+        entry: { status: 'submitted', submittedHash: hash, submittedAt: res.receivedAt, error: undefined, attempts: 0, retryAt: undefined },
+      });
       setProblem(null);
     } catch (err) {
       const e = err instanceof ApiError ? err : new ApiError('server', (err as Error).message || 'Something went wrong.');
       const attempts = (stateRef.current.sync[n]?.attempts ?? 0) + 1;
       if (e.code === 'unknown_team') dispatch({ type: 'setServerTeam', serverId: '', name: stateRef.current.team?.name ?? '' });
       if (e.retryable || e.code === 'unknown_team') {
-        dispatch({ type: 'sync', n, entry: { status: 'queued', error: e.message, attempts } });
         const delay = RETRY_DELAYS[Math.min(attempts - 1, RETRY_DELAYS.length - 1)];
-        setTimeout(() => setTick((t) => t + 1), delay);
+        dispatch({ type: 'sync', n, entry: { status: 'queued', error: e.message, attempts, retryAt: Date.now() + delay } });
+        setTimeout(() => setTick((t) => t + 1), delay + 50);
       } else {
         dispatch({ type: 'sync', n, entry: { status: 'failed', error: e.message, attempts } });
       }
@@ -186,7 +206,7 @@ export function PassportProvider({ children }: { children: ReactNode }) {
       const v = validateChallenge(c, s.answers[n], Boolean(s.photo));
       if (!v.ok) return v.errors;
       dispatch({ type: 'markComplete', n, at: new Date().toISOString() });
-      if (backend) dispatch({ type: 'sync', n, entry: { status: 'queued', error: undefined, attempts: 0 } });
+      if (backend) dispatch({ type: 'sync', n, entry: { status: 'queued', error: undefined, attempts: 0, retryAt: undefined } });
       return null;
     },
     [backend],
@@ -195,7 +215,7 @@ export function PassportProvider({ children }: { children: ReactNode }) {
   const send = useCallback(
     (n: number) => {
       if (!backend) return;
-      dispatch({ type: 'sync', n, entry: { status: 'queued', error: undefined, attempts: 0 } });
+      dispatch({ type: 'sync', n, entry: { status: 'queued', error: undefined, attempts: 0, retryAt: undefined } });
     },
     [backend],
   );

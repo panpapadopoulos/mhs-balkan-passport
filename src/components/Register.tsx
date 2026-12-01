@@ -1,4 +1,4 @@
-import { ShieldCheck, Users } from 'lucide-react';
+import { CalendarClock, ShieldCheck, Users } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { asset } from '../lib/asset';
 import { cleanFirstName, validateFirstName, validateTeamName } from '../lib/validation';
@@ -36,6 +36,9 @@ export function Register() {
           <img src={asset('brand/crest.png')} alt="Munster Balkan Culture Club logo" width={96} height={96} className="mx-auto mb-4 h-[96px] w-[96px]" />
           <h1 className="font-display text-[28px] leading-tight font-bold tracking-[0.06em] text-navy">Issue your passport</h1>
           <p className="mx-auto mt-2 max-w-[34ch] text-ink-soft">Every student gets their own passport on their own phone.</p>
+          <a href="#/itinerary" className="btn btn-ghost mt-4 min-h-[46px] px-5 text-[15px]">
+            <CalendarClock size={18} /> See the schedule first
+          </a>
         </header>
 
         <div className="rule-gold mb-6" />

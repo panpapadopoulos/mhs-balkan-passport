@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { categoryById } from './data/challenges';
 import { useRoute } from './lib/router';
 import { usePassport } from './state/store';
@@ -36,9 +37,32 @@ export default function App() {
     setCoverOpen(true);
   };
 
+  // Every tab or page opens at the top, not wherever the last one was scrolled to.
+  const routeKey = route.name === 'page' ? `page/${route.category}` : route.name;
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [routeKey]);
+
   let screen: React.ReactNode;
   if (!state.team) {
-    screen = <Register />;
+    // Before a passport is issued, the schedule is still viewable.
+    screen =
+      route.name === 'itinerary' ? (
+        <div className="flex min-h-dvh flex-col bg-navy-deep">
+          <header className="leather sticky top-0 z-30 border-b border-gold/25 px-4 pt-[max(env(safe-area-inset-top),10px)] pb-2.5">
+            <div className="mx-auto flex max-w-[640px] items-center">
+              <a href="#/" className="inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-gold-bright">
+                <ArrowLeft size={19} /> Back to issue my passport
+              </a>
+            </div>
+          </header>
+          <div className="flex flex-1 flex-col">
+            <Itinerary />
+          </div>
+        </div>
+      ) : (
+        <Register />
+      );
   } else {
     let page: React.ReactNode;
     switch (route.name) {

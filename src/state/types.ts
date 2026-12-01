@@ -24,6 +24,8 @@ export interface SyncEntry {
   submittedAt?: string;
   error?: string;
   attempts?: number;
+  /** Epoch ms before which an automatic retry must not happen (backoff). */
+  retryAt?: number;
 }
 
 export interface ReviewEntry {

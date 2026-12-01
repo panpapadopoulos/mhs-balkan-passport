@@ -31,6 +31,8 @@ const APP = `http://localhost:4599${SUB}`;
 const out = 'e2e/screenshots';
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL ?? 'msedge' });
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, acceptDownloads: true });
+// Never write test data to the real Google Sheet, even if .env.local is set.
+await ctx.route('**/script.google.com/**', (r) => r.abort());
 const page = await ctx.newPage();
 const errors = [];
 const missing = [];

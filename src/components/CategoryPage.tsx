@@ -31,10 +31,6 @@ export function CategoryPage({ category }: { category: Category }) {
   const prev = CATEGORIES[idx - 1];
   const next = CATEGORIES[idx + 1];
 
-  useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, [category.id]);
-
   // First time a page is completed: press the stamp onto it.
   useEffect(() => {
     if (complete && !seen) {
