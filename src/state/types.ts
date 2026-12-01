@@ -55,4 +55,6 @@ export interface PassportState {
   /** Categories whose stamp animation has already played. */
   stampsSeen: string[];
   finishedAt?: string;
+  /** The one-time "passport complete" celebration has been shown and closed. */
+  celebrated?: boolean;
 }

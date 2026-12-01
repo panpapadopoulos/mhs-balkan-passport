@@ -14,6 +14,7 @@ export type Action =
   | { type: 'setReview'; review: Record<number, ReviewEntry>; at: string }
   | { type: 'stampSeen'; category: string }
   | { type: 'finish'; at: string }
+  | { type: 'celebrated' }
   | { type: 'reset'; keepDevice?: boolean };
 
 function stillValid(n: number, answers: Answers | undefined, hasPhoto: boolean): boolean {
@@ -75,6 +76,9 @@ export function reducer(state: PassportState, action: Action): PassportState {
 
     case 'finish':
       return state.finishedAt ? state : { ...state, finishedAt: action.at };
+
+    case 'celebrated':
+      return { ...state, celebrated: true };
 
     case 'reset': {
       const fresh = emptyState();

@@ -279,6 +279,19 @@
   animation: toast-in 260ms var(--ease-out) both;
 }
 
+@keyframes celebrate-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+}
+.celebrate-backdrop {
+  animation: fade 300ms ease-out both;
+}
+.celebrate-panel {
+  animation: celebrate-in 520ms var(--ease-out) 120ms both;
+}
+
 .bar-fill {
   transition: transform 700ms var(--ease-out);
   transform-origin: left;
@@ -306,7 +319,8 @@
   }
   .thud,
   .rise,
-  .toast {
+  .toast,
+  .celebrate-panel {
     animation: fade 200ms ease both;
   }
   .bar-fill {

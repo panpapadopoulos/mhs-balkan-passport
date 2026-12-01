@@ -1,9 +1,10 @@
 import { ArrowLeft } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { categoryById } from './data/challenges';
 import { useRoute } from './lib/router';
 import { usePassport } from './state/store';
 import { CategoryPage } from './components/CategoryPage';
+import { Celebration } from './components/Celebration';
 import { Certificate } from './components/Certificate';
 import { Cover } from './components/Cover';
 import { Dashboard } from './components/Dashboard';
@@ -24,7 +25,7 @@ function readOpened(): boolean {
 }
 
 export default function App() {
-  const { state } = usePassport();
+  const { state, progress, dispatch } = usePassport();
   const route = useRoute();
   const [coverOpen, setCoverOpen] = useState(readOpened);
 
@@ -42,6 +43,20 @@ export default function App() {
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
   }, [routeKey]);
+
+  // One-time celebration when all nine challenges are done. The short delay
+  // lets the last stamp land on its page first.
+  const [celebrating, setCelebrating] = useState(false);
+  const shouldCelebrate = Boolean(state.team) && progress.allDone && !state.celebrated && coverOpen;
+  useEffect(() => {
+    if (!shouldCelebrate) return setCelebrating(false);
+    const id = window.setTimeout(() => setCelebrating(true), 1300);
+    return () => window.clearTimeout(id);
+  }, [shouldCelebrate]);
+  const closeCelebration = useCallback(() => {
+    dispatch({ type: 'celebrated' });
+    setCelebrating(false);
+  }, [dispatch]);
 
   let screen: React.ReactNode;
   if (!state.team) {
@@ -93,6 +108,7 @@ export default function App() {
     <>
       {screen}
       {!coverOpen && <Cover onOpened={opened} />}
+      {celebrating && <Celebration onClose={closeCelebration} />}
     </>
   );
 }
