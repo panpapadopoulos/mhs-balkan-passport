@@ -23,7 +23,9 @@ await page.getByRole('link', { name: 'See the schedule first' }).click();
 await page.getByText('Lunch at Greek Islands').waitFor();
 await page.getByText('Menu will be revised').first().waitFor();
 await page.mouse.wheel(0, 2500);
+await page.waitForTimeout(600); // let the wheel scroll finish before navigating
 await page.getByRole('link', { name: /Back to issue my passport/ }).click();
+await page.waitForTimeout(250);
 await page.getByLabel('Your first name').waitFor();
 assert.equal(await scrollY(), 0, 'sign-up opens at the top');
 
